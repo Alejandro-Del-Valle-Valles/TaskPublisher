@@ -1,7 +1,9 @@
 using TaskPublisher.models;
 using System.Net.Http.Json;
+using TaskPublisher.utils;
 
 namespace TaskPublisher.services;
+
 
 public class DiscordWebhookService
 {
@@ -10,13 +12,10 @@ public class DiscordWebhookService
 
     public DiscordWebhookService(
         HttpClient httpClient,
-        IConfiguration configuration)
+        string webhookUrl)
     {
         _httpClient = httpClient;
-        _webhookUrl = configuration["Discord:WebhookUrl"]
-            ?? throw new InvalidOperationException(
-                "Discord webhook URL is not configured."
-            );
+        _webhookUrl = webhookUrl;
     }
 
     /// <summary>
@@ -26,7 +25,7 @@ public class DiscordWebhookService
         Assignment assignment,
         CancellationToken cancellationToken = default)
     {
-        long unixTimestamp = assignment.DueDate.ToUnixTimeSeconds();
+        long unixTimestamp = Utils.ToUnixTimestamp(assignment.DueDate);
 
         var payload = new
         {

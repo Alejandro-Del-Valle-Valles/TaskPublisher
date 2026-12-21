@@ -17,6 +17,14 @@
     <main class="container">
         <div class="conatiner">
             
+            <div class="my-2 alert alert-danger d-none" role="alert" id="error-alert">
+                No se ha podido publicar las tareas
+            </div>
+
+            <div class="my-2 alert alert-success d-none" role="alert" id="correct-alert">
+                Se han publicado todas las tareas.
+            </div>
+
             <form id="tasks-form">
 
                 <!-- Discord webhook -->
@@ -32,6 +40,9 @@
                             placeholder="https://discord.com/api/webhooks/..."
                             required
                         >
+                    </div>
+                    <div class="alert alert-danger d-none" role="alert" id="webhook-invalid">
+                        La URL no es válida, comprueba que la URL corresponda a un webhook de Discord
                     </div>
                 </div>
 

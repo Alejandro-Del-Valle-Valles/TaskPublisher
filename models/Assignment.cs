@@ -12,7 +12,7 @@ public class Assignment
 
     public string Description { get; set; } = "Sin Descripción";
 
-    public DateTimeOffset DueDate { get; set; }
+    public DateTime DueDate { get; set; }
 
     public string Url { get; set; } = "Sin Enlace";
 

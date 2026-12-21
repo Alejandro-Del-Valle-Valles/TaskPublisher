@@ -1,52 +1,57 @@
-using TaskPublisher.models;
+using TaskPublisher.DTO;
 using TaskPublisher.services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register the Discord webhook service.
-builder.Services.AddHttpClient<DiscordWebhookService>();
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
-// Serve the frontend.
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-// Receive and publish assignments.
 app.MapPost("/api/assignments", async (
-    List<Assignment> assignments,
-    DiscordWebhookService discordService,
+    PublishAssignmentsRequest request,
+    IHttpClientFactory httpClientFactory,
     CancellationToken cancellationToken) =>
 {
-    if (assignments.Count == 0)
+    if (request.Assignments is null ||
+        request.Assignments.Count == 0)
     {
         return Results.BadRequest(new
         {
-            message = "No assignments were provided."
+            message = "No se han asignado tareas"
         });
     }
 
-    if (assignments.Count > 10)
+    if (request.Assignments.Count > 10)
     {
         return Results.BadRequest(new
         {
-            message = "Maximum of 10 assignments per request."
+            message = "El límite máximo son 10 tareas."
         });
     }
 
-    var results = new List<object>();
+    using var httpClient = httpClientFactory.CreateClient();
 
-    foreach (var assignment in assignments)
+    var discordService = new DiscordWebhookService(
+        httpClient,
+        request.WebhookUrl
+    );
+
+    var results = new List<AssignmentPublishResult>();
+
+    foreach (var assignment in request.Assignments)
     {
         try
         {
             if (string.IsNullOrWhiteSpace(assignment.Title))
             {
-                results.Add(new
+                results.Add(new AssignmentPublishResult
                 {
-                    title = assignment.Title,
-                    success = false,
-                    message = "Assignment title is required."
+                    Title = assignment.Title ?? "Desconocido",
+                    Success = false,
+                    Error = "El título de la tarea es obligatorio."
                 });
 
                 continue;
@@ -58,31 +63,30 @@ app.MapPost("/api/assignments", async (
                     cancellationToken
                 );
 
-            results.Add(new
+            results.Add(new AssignmentPublishResult
             {
-                title = assignment.Title,
-                success = true,
-                statusCode
+                Title = assignment.Title,
+                Success = true,
+                StatusCode = statusCode
             });
         }
         catch (HttpRequestException ex)
         {
-            results.Add(new
+            results.Add(new AssignmentPublishResult
             {
-                title = assignment.Title,
-                success = false,
-                message = ex.Message
+                Title = assignment.Title,
+                Success = false,
+                Error = ex.Message
             });
         }
     }
 
     return Results.Ok(new
     {
-        total = assignments.Count,
-        successful = results.Count(r =>
-            (bool)r.GetType().GetProperty("success")!
-                .GetValue(r)!),
-        results
+        Total = results.Count,
+        Successful = results.Count(r => r.Success),
+        Failed = results.Count(r => !r.Success),
+        Results = results
     });
 });
 
