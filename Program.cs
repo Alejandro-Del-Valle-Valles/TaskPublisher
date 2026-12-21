@@ -74,7 +74,7 @@ app.MapPost("/api/assignments", async (
         {
             results.Add(new AssignmentPublishResult
             {
-                Title = assignment.Title,
+                Title = assignment.Title ?? "Sín título",
                 Success = false,
                 Error = ex.Message
             });

@@ -87,7 +87,7 @@ form.addEventListener("submit", async event => {
         return;
     }
 
-    const webhookUrl =  document.getElementById("webhook-url").value;
+    const webhookUrl = document.getElementById("webhook-url").value;
     if(!validateWebhookUrl(webhookUrl)) {
         webhookErrorAlert.classList.remove('d-none');
         return;
@@ -113,11 +113,9 @@ form.addEventListener("submit", async event => {
             throw new Error(result.message ?? "Publication failed.");
         }
 
-        console.log(result);
         correctAlert.classList.remove('d-none');
 
     } catch (error) {
-        console.error(error);
         errorAlert.classList.remove('d-none');
         errorAlert.innerHTML = error.message;
     }
