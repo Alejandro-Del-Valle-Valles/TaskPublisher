@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+    <title>Publicador de Tareas de Discord</title>
+</head>
+<body>
+    <header class="container">
+        <div class="row bg-secondary">
+            <h1>Publicador de Tareas</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="conatiner">
+            
+            <form id="tasks-form">
+
+                <!-- Discord webhook -->
+                <div class="row my-2 border border-warning rounded p-3">
+                    <div class="mb-3">
+                        <label for="webhook-url" class="form-label">
+                            URL Webhook
+                        </label>
+                        <input
+                            type="url"
+                            class="form-control"
+                            id="webhook-url"
+                            placeholder="https://discord.com/api/webhooks/..."
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Assignments -->
+                <div id="tasks" class="w-100">
+
+                    <div class="row bg-info-subtle rounded">
+                        <h2>Tareas</h2>
+                    </div>
+
+                    <div class="task-item my-2 w-100 border rounded p-3 bg-body-secondary">
+
+                        <h3 class="task-title">Tarea 1</h3>
+
+                        <div class="row">
+                            <div class="col">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Título de la tarea</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        data-field="title"
+                                        placeholder="Crear un proyecto JS"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Descripción</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        data-field="description"
+                                        placeholder="Hacer un ToDo app en JS"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Asignatura</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        data-field="subject"
+                                        placeholder="Cliente"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Fecha de entrega</label>
+                                    <input
+                                        type="datetime-local"
+                                        class="form-control"
+                                        data-field="dueDate"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">URL tarea</label>
+                                    <input
+                                        type="url"
+                                        class="form-control"
+                                        data-field="url"
+                                        placeholder="https://example.com"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Color</label>
+                                    <input
+                                        type="color"
+                                        class="form-control"
+                                        data-field="color"
+                                        value="#6cd667"
+                                    >
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-danger remove-task">
+                            Eliminar tarea
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="row my-2">
+                    <button type="button" class="btn btn-primary" id="add-task">
+                        + Añadir tarea
+                    </button>
+                </div>
+
+                <div class="row my-2">
+                    <button type="submit" class="btn btn-success" id="send-tasks">
+                        Enviar tareas
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+<script src="app.js"></script>
+</html>
+<!-- Author: Lua DeVV -->
