@@ -74,7 +74,10 @@
                             <div class="col">
 
                                 <div class="mb-3">
-                                    <label class="form-label">Título de la tarea <b class="required">*</b></label>
+                                    <label class="form-label">
+                                        Título de la tarea <b class="required">*</b>
+                                    </label>
+
                                     <input
                                         type="text"
                                         class="form-control"
@@ -82,6 +85,14 @@
                                         placeholder="Crear un proyecto JS"
                                         required
                                     >
+
+                                    <div class="invalid-feedback">
+                                        El título es obligatorio.
+                                    </div>
+
+                                    <div class="valid-feedback">
+                                        El título es correcto.
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">
@@ -109,14 +120,31 @@
                             <div class="col">
 
                                 <div class="mb-3">
-                                    <label class="form-label">Fecha de entrega <b class="required">*</b></label>
-                                    <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Fecha" data-bs-content="La fecha de entrega tiene que tener también hora y minuto de entrega. Compruebe que la fecha que introduce sea posterior a la fecha actual."></i>
+                                    <label class="form-label">
+                                        Fecha de entrega <b class="required">*</b>
+                                    </label>
+
+                                    <i
+                                        class="bi bi-question-circle"
+                                        data-bs-toggle="popover"
+                                        data-bs-title="Fecha"
+                                        data-bs-content="La fecha de entrega tiene que tener también hora y minuto de entrega."
+                                    ></i>
+
                                     <input
                                         type="datetime-local"
                                         class="form-control"
                                         data-field="dueDate"
                                         required
                                     >
+
+                                    <div class="invalid-feedback">
+                                        La fecha de entrega es obligatoria.
+                                    </div>
+
+                                    <div class="valid-feedback">
+                                        La fecha de entrega es correcta.
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">
@@ -131,15 +159,24 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Color <b class="required">*</b></label>
-                                    <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Color" data-bs-content="Color de resalto que tendrá el mensaje en el chat de Discord. Se recomienda usar un color por asignatura."></i>
+                                    <label class="form-label">
+                                        Color <b class="required">*</b>
+                                    </label>
+
                                     <input
                                         type="color"
                                         class="form-control"
                                         data-field="color"
-                                        value="#6cd667"
                                         required
                                     >
+
+                                    <div class="invalid-feedback">
+                                        Debes seleccionar un color.
+                                    </div>
+
+                                    <div class="valid-feedback">
+                                        El color es correcto.
+                                    </div>
                                 </div>
 
                             </div>

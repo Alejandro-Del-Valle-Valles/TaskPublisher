@@ -28,6 +28,6 @@
 /home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/ref/TaskPublisher.dll
 /home/Brastak/Proyectos/TaskPublisher/bin/Debug/net10.0/TaskPublisher.staticwebassets.runtime.json
 /home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/TaskPublisher.sourcelink.json
-/home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/compressed/deteyb2rzk-{0}-kht9x4vf76-kht9x4vf76.gz
-/home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/compressed/undzzmtvjy-{0}-e7yclk2k1u-e7yclk2k1u.gz
 /home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/compressed/jt3zgbs8m0-{0}-3doci76650-3doci76650.gz
+/home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/compressed/undzzmtvjy-{0}-37zz13qr60-37zz13qr60.gz
+/home/Brastak/Proyectos/TaskPublisher/obj/Debug/net10.0/compressed/deteyb2rzk-{0}-8efzv35xn6-8efzv35xn6.gz

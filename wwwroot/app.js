@@ -15,23 +15,29 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstra
 
 // Add a new assignment form.
 addTaskButton.addEventListener('click', () => {
-    const firstTask = tasksContainer.querySelector('.task-item');
-    const newTask = firstTask.cloneNode(true);
+    const taskItems = tasksContainer.querySelectorAll('.task-item');
 
-    taskCounter++;
-
-    if(taskCounter >= 11) {
+    if (taskItems.length >= 10) {
         warningAlert.classList.remove('d-none');
         return;
     }
+
+    warningAlert.classList.add('d-none');
+
+    const firstTask = tasksContainer.querySelector('.task-item');
+    const newTask = firstTask.cloneNode(true);
+
+    taskCounter = taskItems.length + 1;
 
     newTask.querySelector('.task-title').textContent =
         `Tarea ${taskCounter}`;
 
     // Reset cloned inputs.
     newTask.querySelectorAll('[data-field]').forEach(input => {
+        input.classList.remove('is-valid', 'is-invalid');
+
         if (input.dataset.field === 'color') {
-            input.value = '#0000';
+            input.value = '#6cd667';
         } else {
             input.value = '';
         }
@@ -64,36 +70,34 @@ tasksContainer.addEventListener('click', event => {
     taskCounter = tasksContainer.querySelectorAll('.task-item').length;
 });
 
-
-function getAssignments() {
-    const taskItems = tasksContainer.querySelectorAll('.task-item');
-
-    return Array.from(taskItems).map(task => {
-        const getValue = field =>
-            task.querySelector(`[data-field='${field}']`).value;
-
-        return {
-            title: getValue('title'),
-            description: getValue('description'),
-            subject: getValue('subject'),
-            dueDate: getValue('dueDate'),
-            url: getValue('url'),
-            color: getValue('color').replace('#', '').toUpperCase()
-        };
-    });
-}
-
-function validateWebhookUrl(url) {
-    return url.includes('https://discord.com/api/webhooks/');
-}
-
 form.addEventListener('submit', async event => {
     event.preventDefault();
     correctAlert.classList.add('d-none');
     errorAlert.classList.add('d-none');
     webhookErrorAlert.classList.add('d-none');
 
-    if (!form.reportValidity()) {
+    const taskItems = tasksContainer.querySelectorAll('.task-item');
+
+    let isValid = true;
+
+    taskItems.forEach(task => {
+        if (!validateTask(task)) {
+            isValid = false;
+        }
+    });
+
+    const webhookInput = document.getElementById('webhook-url');
+
+    if (!webhookInput.checkValidity()) {
+        webhookInput.classList.add('is-invalid');
+        webhookInput.classList.remove('is-valid');
+        isValid = false;
+    } else {
+        webhookInput.classList.add('is-valid');
+        webhookInput.classList.remove('is-invalid');
+    }
+
+    if (!isValid) {
         return;
     }
 
@@ -127,6 +131,68 @@ form.addEventListener('submit', async event => {
 
     } catch (error) {
         errorAlert.classList.remove('d-none');
-        errorAlert.innerHTML = error.message;
+        errorAlert.innerHTML = 'Ha ocurrido un error al enviar las tareas.';
     }
 });
+
+// Validate task fields while editing.
+tasksContainer.addEventListener('input', event => {
+    if (event.target.matches('[required]')) {
+        validateField(event.target);
+    }
+});
+
+function getAssignments() {
+    const taskItems = tasksContainer.querySelectorAll('.task-item');
+
+    return Array.from(taskItems).map(task => {
+        const getValue = field =>
+            task.querySelector(`[data-field='${field}']`).value;
+
+        return {
+            title: getValue('title'),
+            description: getValue('description'),
+            subject: getValue('subject'),
+            dueDate: getValue('dueDate'),
+            url: getValue('url'),
+            color: getValue('color').replace('#', '').toUpperCase()
+        };
+    });
+}
+
+function validateWebhookUrl(url) {
+    return url.includes('https://discord.com/api/webhooks/');
+}
+
+/**
+ * Validates a single input field.
+ * @param {HTMLInputElement} input
+ * @returns {boolean}
+ */
+function validateField(input) {
+    const isValid = input.checkValidity();
+
+    input.classList.toggle('is-valid', isValid);
+    input.classList.toggle('is-invalid', !isValid);
+
+    return isValid;
+}
+
+/**
+ * Validates all required fields in a task.
+ * @param {HTMLElement} task
+ * @returns {boolean}
+ */
+function validateTask(task) {
+    const requiredFields = task.querySelectorAll('[required]');
+
+    let isValid = true;
+
+    requiredFields.forEach(input => {
+        if (!validateField(input)) {
+            isValid = false;
+        }
+    });
+
+    return isValid;
+}

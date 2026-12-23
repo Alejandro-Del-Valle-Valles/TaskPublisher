@@ -5,7 +5,7 @@
   },
   "projects": {
     "/home/Brastak/Proyectos/TaskPublisher/TaskPublisher.csproj": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "restore": {
         "projectUniqueName": "/home/Brastak/Proyectos/TaskPublisher/TaskPublisher.csproj",
         "projectName": "TaskPublisher",
