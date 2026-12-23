@@ -25,3 +25,9 @@ Puede añadir hasta 10 tareas. Se le informará si ocurre algún error durante e
 - Bootstrap 5.3.9
 - HTML5
 - JS
+
+//TODO
+- Crear un Dockerfile para poder desplegarlo
+- Añadir validaciones
+- Mejorar Readme
+- Añadir ayudas con Boostrap y mensajes de error mejorados

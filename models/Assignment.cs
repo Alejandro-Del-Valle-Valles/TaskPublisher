@@ -8,16 +8,16 @@ public class Assignment
 {
     required public string Title { get; set; }
 
-    public string Subject { get; set; } = string.Empty;
+    public string Subject { get; set; } = "Sin Asignatura";
 
     public string Description { get; set; } = "Sin Descripción";
 
-    public DateTime DueDate { get; set; }
+    required public DateTime DueDate { get; set; }
 
     public string Url { get; set; } = "Sin Enlace";
 
     /// <summary>
     /// Hexadecimal color code without the # prefix.
     /// </summary>
-    public string Color { get; set; } = "6CD667";
+    required public string Color { get; set; }
 }

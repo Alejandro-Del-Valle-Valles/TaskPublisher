@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles.css">
     <title>Publicador de Tareas de Discord</title>
 </head>
@@ -21,17 +22,22 @@
                 No se ha podido publicar las tareas
             </div>
 
+            <div class="my-2 alert alert-warning d-none" role="alert" id="warning-alert">
+                No se pueden publicar más de 10 tareas a la vez.
+            </div>
+
             <div class="my-2 alert alert-success d-none" role="alert" id="correct-alert">
                 Se han publicado todas las tareas.
             </div>
 
-            <form id="tasks-form">
+            <form class="needs-validation" id="tasks-form" novalidate>
 
                 <!-- Discord webhook -->
                 <div class="row my-2 border border-warning rounded p-3">
                     <div class="mb-3">
                         <label for="webhook-url" class="form-label">
                             URL Webhook
+                            <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Webhook" data-bs-content="Pegué aquí la URL del webhook que quiera que publique las tareas. Comrpuebe que la URL corresponde a un webhook activo."></i>
                         </label>
                         <input
                             type="url"
@@ -41,7 +47,7 @@
                             required
                         >
                     </div>
-                    <div class="alert alert-danger d-none" role="alert" id="webhook-invalid">
+                    <div class="alert alert-danger d-none" role="alert" id="webhook-alert">
                         La URL no es válida, comprueba que la URL corresponda a un webhook de Discord
                     </div>
                 </div>
@@ -50,7 +56,14 @@
                 <div id="tasks" class="w-100">
 
                     <div class="row bg-info-subtle rounded">
-                        <h2>Tareas</h2>
+                        <h2>
+                            Tareas
+                            <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Tareas" data-bs-content="Hay un límite de 10 tareas. Para publicar una tarea debe rellenear los datos obligatorios."></i>
+                        </h2>
+                        <small class="text-body-secondary">
+                            <i class="bi bi-info-circle"></i>
+                            Los campos marcados con <b class="required">*</b> son obligatorios.
+                        </small>
                     </div>
 
                     <div class="task-item my-2 w-100 border rounded p-3 bg-body-secondary">
@@ -61,7 +74,7 @@
                             <div class="col">
 
                                 <div class="mb-3">
-                                    <label class="form-label">Título de la tarea</label>
+                                    <label class="form-label">Título de la tarea <b class="required">*</b></label>
                                     <input
                                         type="text"
                                         class="form-control"
@@ -78,7 +91,6 @@
                                         class="form-control"
                                         data-field="description"
                                         placeholder="Hacer un ToDo app en JS"
-                                        required
                                     >
                                 </div>
 
@@ -89,7 +101,6 @@
                                         class="form-control"
                                         data-field="subject"
                                         placeholder="Cliente"
-                                        required
                                     >
                                 </div>
 
@@ -98,7 +109,8 @@
                             <div class="col">
 
                                 <div class="mb-3">
-                                    <label class="form-label">Fecha de entrega</label>
+                                    <label class="form-label">Fecha de entrega <b class="required">*</b></label>
+                                    <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Fecha" data-bs-content="La fecha de entrega tiene que tener también hora y minuto de entrega. Compruebe que la fecha que introduce sea posterior a la fecha actual."></i>
                                     <input
                                         type="datetime-local"
                                         class="form-control"
@@ -109,22 +121,24 @@
 
                                 <div class="mb-3">
                                     <label class="form-label">URL tarea</label>
+                                    <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="URL" data-bs-content="Pegué aquí la URL donde se encuentra publicada la tarea (Aula Virtual, página web, etc). Compruebe que la URL es la correcta"></i>
                                     <input
                                         type="url"
                                         class="form-control"
                                         data-field="url"
                                         placeholder="https://example.com"
-                                        required
                                     >
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Color</label>
+                                    <label class="form-label">Color <b class="required">*</b></label>
+                                    <i class="bi bi-question-circle" data-bs-toggle="popover" data-bs-title="Color" data-bs-content="Color de resalto que tendrá el mensaje en el chat de Discord. Se recomienda usar un color por asignatura."></i>
                                     <input
                                         type="color"
                                         class="form-control"
                                         data-field="color"
                                         value="#6cd667"
+                                        required
                                     >
                                 </div>
 
@@ -132,6 +146,7 @@
                         </div>
 
                         <button type="button" class="btn btn-danger remove-task">
+                            <i class="bi bi-trash-fill"></i>
                             Eliminar tarea
                         </button>
 
@@ -141,12 +156,14 @@
 
                 <div class="row my-2">
                     <button type="button" class="btn btn-primary" id="add-task">
-                        + Añadir tarea
+                        <i class="bi bi-plus-circle-fill"></i>
+                        Añadir tarea
                     </button>
                 </div>
 
                 <div class="row my-2">
                     <button type="submit" class="btn btn-success" id="send-tasks">
+                        <i class="bi bi-send-fill"></i>
                         Enviar tareas
                     </button>
                 </div>
